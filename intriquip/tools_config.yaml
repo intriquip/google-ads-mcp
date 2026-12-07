@@ -1,0 +1,28 @@
+# Intriquip deployment tools config: read-only.
+#
+# The container points GOOGLE_ADS_MCP_TOOLS_CONFIG at this file (see Dockerfile).
+# If the file is missing, the server refuses to start instead of falling back
+# to upstream's bundled default, which enables the labels and assets mutate tools.
+#
+# Only the three read tools are allowlisted by name. Any namespace or tool
+# upstream adds later stays off until it is listed here.
+# Turning on a write tool needs a decision in AIS-OS decisions/log.md first.
+
+namespaces:
+  customers:
+    enabled: true
+    prefix: "customers"
+    enabled_tools:
+      - list_accessible_customers: true
+  search:
+    enabled: true
+    prefix: "search"
+    enabled_tools:
+      - search: true
+  metadata:
+    enabled: true
+    prefix: "metadata"
+    enabled_tools:
+      - get_resource_metadata: true
+  labels: false
+  assets: false

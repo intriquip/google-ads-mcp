@@ -1,0 +1,24 @@
+# Intriquip fork: weekly dependency PRs against the deploy branch.
+# Dependabot is off on forks until turned on in the repo's Settings,
+# Code security, Dependabot version updates.
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    target-branch: "intriquip-deploy"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      mcp-stack:
+        patterns: ["fastmcp*", "mcp*", "py-key-value-aio*"]
+  - package-ecosystem: "docker"
+    directory: "/"
+    target-branch: "intriquip-deploy"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    target-branch: "intriquip-deploy"
+    schedule:
+      interval: "monthly"
