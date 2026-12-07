@@ -32,6 +32,10 @@ Read upstream's README and release notes for new tools or namespaces. New ones s
 
 Run in Cloud Shell as a project Owner. Project `handy-math-509200-e2`, region `us-central1`, service `google-ads-mcp`.
 
+### 0. Before you start
+
+Everyone who uses the connector has a working passkey. If the new version can't read the stored connections, people must reconnect, and Google requires a passkey for a new Ads sign-in. A new passkey can take up to 7 days to work. See AIS-OS `references/google-ads-mcp.md`, Passkey requirement.
+
 ### 1. Note the current revision (for rollback)
 
 ```bash
